@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>환율 변환기</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💱 환율 변환기</h1>
+        </header>
+
+        <!-- 실시간 환율 표시 -->
+        <div id="realtime-rates" class="rate-display">
+            <h3>📊 실시간 환율</h3>
+            <div class="rate-info">
+                <div class="rate-item">
+                    <span class="currency-icon">💵</span>
+                    <span>1 USD = <span id="usd-rate">-</span>원</span>
+                </div>
+                <div class="rate-item">
+                    <span class="currency-icon">💴</span>
+                    <span>100 JPY = <span id="jpy-rate">-</span>원</span>
+                </div>
+                <div class="rate-item">
+                    <span class="currency-icon">💴</span>
+                    <span>1 CNY = <span id="cny-rate">-</span>원</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 단계 1: 통화 선택 -->
+        <div id="step1" class="step active">
+            <h2>변환할 통화를 선택하세요</h2>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="selectCurrency('usd')">
+                    <span class="currency-icon">💵</span>
+                    <span>달러 (USD)</span>
+                </button>
+                <button class="btn btn-primary" onclick="selectCurrency('jpy')">
+                    <span class="currency-icon">💴</span>
+                    <span>엔화 (JPY)</span>
+                </button>
+                <button class="btn btn-primary" onclick="selectCurrency('cny')">
+                    <span class="currency-icon">💴</span>
+                    <span>위안 (CNY)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 단계 2: 환율 설정 -->
+        <div id="step2" class="step">
+            <h2 id="rate-title">환율 설정</h2>
+            <div class="rate-options">
+                <button class="btn btn-secondary" onclick="useRealtimeRate()">
+                    📡 실시간 환율 사용
+                </button>
+                <div class="input-group">
+                    <label id="rate-label">1 USD = </label>
+                    <input type="text" id="custom-rate" placeholder="환율 입력" oninput="formatRateInput(event)">
+                    <span>원</span>
+                </div>
+            </div>
+            <div class="button-row">
+                <button class="btn btn-outline" onclick="goToStep(1)">⬅ 뒤로</button>
+                <button class="btn btn-primary" onclick="confirmRate()">다음 ➡</button>
+            </div>
+        </div>
+
+        <!-- 단계 3: 변환 방향 선택 -->
+        <div id="step3" class="step">
+            <h2>변환 방향을 선택하세요</h2>
+            <div class="current-rate">
+                <p id="selected-rate-display"></p>
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="selectDirection('krw_to_foreign')">
+                    <span>원화 → <span id="foreign-name-1">외화</span></span>
+                </button>
+                <button class="btn btn-primary" onclick="selectDirection('foreign_to_krw')">
+                    <span><span id="foreign-name-2">외화</span> → 원화</span>
+                </button>
+            </div>
+            <div class="button-row">
+                <button class="btn btn-outline" onclick="goToStep(2)">⬅ 뒤로</button>
+            </div>
+        </div>
+
+        <!-- 단계 4: 금액 변환 -->
+        <div id="step4" class="step">
+            <h2>금액 변환</h2>
+            <div class="current-rate">
+                <p id="final-rate-display"></p>
+                <p id="direction-display"></p>
+            </div>
+            <div class="converter">
+                <div class="input-group">
+                    <label id="input-label">금액</label>
+                    <input type="text" id="amount-input" placeholder="금액 입력" oninput="formatAmountInput(event)">
+                    <span id="input-currency">KRW</span>
+                </div>
+                <div class="result-display">
+                    <span class="result-icon">➡</span>
+                    <div class="result-value">
+                        <span id="result-amount">0</span>
+                        <span id="result-currency">USD</span>
+                    </div>
+                </div>
+            </div>
+            <div class="button-row">
+                <button class="btn btn-outline" onclick="goToStep(3)">⬅ 뒤로</button>
+                <button class="btn btn-secondary" onclick="resetAll()">🔄 처음으로</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
